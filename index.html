@@ -1,341 +1,350 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#d62828">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mercantil No Preço — ofertas, variedade e praticidade para suas compras.">
 
-    <meta name="description" content="Mercantil no Preço: encontre produtos, consulte ofertas e organize suas compras em Caririaçu - CE.">
+  <title>Mercantil No Preço | Sua compra mais fácil</title>
 
-    <title>Mercantil no Preço | Sua compra fácil e econômica</title>
+  <link rel="stylesheet" href="style.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- FAIXA SUPERIOR -->
-    <div class="topline">
-        <span class="location-mark" aria-hidden="true"></span>
-        Mestre Neco, Caririaçu – CE
-        <span class="top-divider">|</span>
-        Entrega e retirada disponíveis
-    </div>
+  <div class="topbar">
+    Ofertas especiais e praticidade para o seu dia a dia!
+  </div>
 
-    <!-- CABEÇALHO -->
-    <header class="header">
+  <header class="header">
+    <a class="brand" href="#inicio">
+      <img src="logo-mercantil.png" alt="Logo Mercantil No Preço">
+    </a>
 
-        <div class="head">
+    <button class="cart-button" id="openCart" type="button" aria-label="Abrir carrinho">
+      <span>🛒</span>
+      <span class="cart-label">Meu carrinho</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
 
-            <a class="brand" href="#" aria-label="Página inicial">
-                <img
-                    class="brand-logo"
-                    src="logo-mercantil.png"
-                    alt="Mercantil no Preço"
-                    width="225"
-                >
-            </a>
+  <nav class="nav" aria-label="Navegação principal">
+    <a href="#inicio">Início</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#sobre">Sobre nós</a>
+    <a href="#contato">Contato</a>
+  </nav>
 
-            <div class="search">
+  <main>
 
-                <span class="search-icon" aria-hidden="true"></span>
+    <!-- Início -->
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">MERCANTIL NO PREÇO</span>
 
-                <input
-                    id="search"
-                    type="search"
-                    placeholder="O que você está procurando?"
-                    aria-label="Pesquisar produtos"
-                    autocomplete="off"
-                >
+        <h1>
+          Tudo o que você precisa,
+          <em>pertinho de você.</em>
+        </h1>
 
-            </div>
+        <p>
+          Encontre produtos para sua casa, compare preços e monte sua lista
+          de compras sem complicação.
+        </p>
 
-            <div class="head-actions">
+        <a class="primary-link" href="#produtos">
+          Ver produtos <span>→</span>
+        </a>
+      </div>
 
-                <button
-                    class="btn btn-outline admin-short"
-                    type="button"
-                    onclick="openAdmin()"
-                >
-                    Área do proprietário
-                </button>
+      <div class="hero-art">
+        <div class="sun"></div>
+        <div class="bag">🛍️</div>
+        <div class="float-card card-one">♡ Qualidade</div>
+        <div class="float-card card-two">✓ Economia</div>
+      </div>
+    </section>
 
-                <button
-                    class="btn btn-primary iconbtn"
-                    type="button"
-                    onclick="openCart()"
-                    aria-label="Abrir carrinho"
-                >
-                    Carrinho
-                    <span class="count" id="cartCount">0</span>
-                </button>
+    <!-- Benefícios -->
+    <section class="benefits">
 
-            </div>
+      <article>
+        <span>🧡</span>
+        <div>
+          <b>Preço que cabe no bolso</b>
+          <small>Ofertas para economizar</small>
+        </div>
+      </article>
 
+      <article>
+        <span>🛒</span>
+        <div>
+          <b>Compra mais prática</b>
+          <small>Veja os produtos em um só lugar</small>
+        </div>
+      </article>
+
+      <article>
+        <span>🏠</span>
+        <div>
+          <b>Perto de você</b>
+          <small>O mercantil da sua comunidade</small>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Produtos -->
+    <section class="products-section" id="produtos">
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">NOSSO CATÁLOGO</span>
+          <h2>Encontre seus produtos</h2>
+          <p>Escolha uma categoria ou pesquise pelo nome.</p>
         </div>
 
-        <nav
-            class="nav"
-            id="navCats"
-            aria-label="Categorias de produtos"
-        ></nav>
+        <span class="result-count" id="resultCount"></span>
+      </div>
 
-    </header>
+      <div class="product-search">
+        <span>⌕</span>
 
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="wrap">
-
-        <!-- DESTAQUE -->
-        <section class="hero">
-
-            <div class="hero-copy">
-
-                <div class="eyebrow">SEU MERCANTIL ONLINE</div>
-
-                <h1>
-                    Preço baixo,<br>
-                    compra fácil!
-                </h1>
-
-                <p>
-                    Os produtos que você precisa, com a praticidade
-                    que merece. Peça para receber em casa ou retire
-                    no mercantil.
-                </p>
-
-                <button
-                    class="btn btn-yellow"
-                    type="button"
-                    onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})"
-                >
-                    Ver produtos
-                    <span class="arrow-right">→</span>
-                </button>
-
-            </div>
-
-            <div class="hero-decoration" aria-hidden="true">
-                <div class="decoration-circle"></div>
-                <div class="decoration-square"></div>
-            </div>
-
-        </section>
-
-        <!-- CATEGORIAS -->
-        <section class="category-section">
-
-            <div class="section-head">
-
-                <div>
-                    <h2>Compre por categoria</h2>
-                    <p>Encontre rapidinho o que você precisa</p>
-                </div>
-
-            </div>
-
-            <div class="categories" id="categories"></div>
-
-        </section>
-
-        <!-- PRODUTOS -->
-        <section class="product-section">
-
-            <div class="section-head">
-
-                <div>
-                    <h2 id="productsTitle">Ofertas e produtos</h2>
-                    <p>Produtos selecionados para facilitar seu dia</p>
-                </div>
-
-                <button
-                    class="btn btn-soft"
-                    type="button"
-                    onclick="setCategory('Todas')"
-                >
-                    Ver todos
-                </button>
-
-            </div>
-
-            <div class="products" id="products"></div>
-
-        </section>
-
-        <!-- VANTAGENS -->
-        <section class="trust">
-
-            <div class="trust-item">
-
-                <div class="trust-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M3 7h11v11H3z"></path>
-                        <path d="M14 11h4l3 3v4h-7z"></path>
-                        <circle cx="7.5" cy="19" r="1.8"></circle>
-                        <circle cx="17.5" cy="19" r="1.8"></circle>
-                    </svg>
-                </div>
-
-                <div>
-                    <strong>Entrega em casa</strong>
-                    <small>Receba suas compras no seu endereço</small>
-                </div>
-
-            </div>
-
-            <div class="trust-item">
-
-                <div class="trust-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M3 10h18"></path>
-                        <path d="M5 10V20h14V10"></path>
-                        <path d="M3 10l2-6h14l2 6"></path>
-                        <path d="M9 20v-6h6v6"></path>
-                    </svg>
-                </div>
-
-                <div>
-                    <strong>Retire no mercantil</strong>
-                    <small>Compre online e retire presencialmente</small>
-                </div>
-
-            </div>
-
-            <div class="trust-item">
-
-                <div class="trust-icon">
-                    <svg viewBox="0 0 24 24">
-                        <rect x="4" y="10" width="16" height="11" rx="2"></rect>
-                        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
-                        <path d="M12 14v3"></path>
-                    </svg>
-                </div>
-
-                <div>
-                    <strong>Compra prática</strong>
-                    <small>Seus pedidos organizados em um só lugar</small>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- RODAPÉ -->
-    <footer class="footer">
-
-        <div class="footer-inner">
-
-            <div class="footer-brand">
-                <b>Mercantil no Preço</b>
-                <small>Sua economia começa aqui.</small>
-                <small>Bairro Mestre Neco, Caririaçu – Ceará</small>
-            </div>
-
-            <div class="footer-copy">
-                <small>
-                    © 2026 Mercantil no Preço.
-                    Todos os direitos reservados.
-                </small>
-            </div>
-
-        </div>
-
-    </footer>
-
-    <!-- CARRINHO -->
-    <div
-        class="overlay"
-        id="cartOverlay"
-        onclick="if(event.target===this)closeCart()"
-    >
-
-        <aside
-            class="drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="cartHeading"
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="O que você está procurando?"
+          autocomplete="off"
         >
 
-            <div class="drawer-head">
+        <button id="clearSearch" type="button" aria-label="Limpar busca">
+          ×
+        </button>
+      </div>
 
-                <h2 id="cartHeading">Seu carrinho</h2>
+      <div class="categories" id="categories">
+        <button class="category active" data-category="Todos" type="button">
+          Todos
+        </button>
 
-                <button
-                    class="close"
-                    type="button"
-                    onclick="closeCart()"
-                    aria-label="Fechar carrinho"
-                >
-                    ×
-                </button>
+        <button class="category" data-category="Mercearia" type="button">
+          Mercearia
+        </button>
 
-            </div>
+        <button class="category" data-category="Bebidas" type="button">
+          Bebidas
+        </button>
 
-            <div id="cartContent"></div>
+        <button class="category" data-category="Limpeza" type="button">
+          Limpeza
+        </button>
 
-        </aside>
+        <button class="category" data-category="Higiene" type="button">
+          Higiene
+        </button>
+
+        <button class="category" data-category="Hortifruti" type="button">
+          Hortifruti
+        </button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span>🔎</span>
+        <h3>Nenhum produto encontrado</h3>
+        <p>Tente outro nome ou escolha uma categoria diferente.</p>
+      </div>
+
+      <p class="demo-note">
+        Consulte o mercantil para confirmar disponibilidade e valores.
+      </p>
+
+    </section>
+
+    <!-- Sobre -->
+    <section class="about" id="sobre">
+
+      <div class="about-mark">
+        NP<span>.</span>
+      </div>
+
+      <div>
+        <span class="eyebrow">SOBRE O MERCANTIL</span>
+
+        <h2>Comprar bem ficou mais fácil.</h2>
+
+        <p>
+          O Mercantil No Preço busca oferecer praticidade e variedade
+          para as compras do dia a dia. Nosso catálogo online ajuda você
+          a conhecer alguns produtos e organizar o que precisa antes
+          de ir até a loja.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- Contato -->
+    <section class="contact" id="contato">
+
+      <div>
+        <span class="eyebrow">FALE COM A GENTE</span>
+
+        <h2>Estamos à disposição!</h2>
+
+        <p>
+          Tem alguma dúvida sobre produtos, preços ou disponibilidade?
+          Entre em contato com a equipe do mercantil.
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <span>⟟</span>
+
+        <div>
+          <b>Mercantil No Preço</b>
+          <small>Visite nossa loja e confira as ofertas.</small>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <img src="logo-mercantil.png" alt="Mercantil No Preço">
+
+    <span>
+      © 2026 Mercantil No Preço. Todos os direitos reservados.
+    </span>
+
+    <a href="#inicio">Voltar ao topo ↑</a>
+  </footer>
+
+  <!-- Fundo do carrinho -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Carrinho -->
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    aria-label="Carrinho de compras"
+    aria-hidden="true"
+  >
+
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">SUA LISTA</span>
+        <h2>Meu carrinho</h2>
+      </div>
+
+      <button
+        id="closeCart"
+        class="close-btn"
+        type="button"
+        aria-label="Fechar carrinho"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+
+      <div class="total-line">
+        <span>Total estimado</span>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+
+      <button class="checkout-btn" id="checkoutBtn" type="button">
+        Finalizar pedido →
+      </button>
+
+      <small>
+        Os valores são estimados e podem sofrer alterações na loja.
+      </small>
 
     </div>
 
-    <!-- PAINEL ADMINISTRATIVO -->
-    <div
-        class="modal"
-        id="adminModal"
-        onclick="if(event.target===this)closeAdmin()"
-    >
+  </aside>
 
-        <div
-            class="modal-card"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="adminHeading"
+  <!-- Modal de finalização do pedido -->
+  <div
+    class="modal-wrap"
+    id="orderModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="orderTitle"
+  >
+
+    <div class="modal">
+
+      <button
+        class="close-btn modal-close"
+        id="closeModal"
+        type="button"
+        aria-label="Fechar"
+      >
+        ×
+      </button>
+
+      <div class="success-icon">✓</div>
+
+      <h2 id="orderTitle">Finalizar meu pedido</h2>
+
+      <p>
+        Informe seus dados para enviar sua lista diretamente
+        para o WhatsApp do Mercantil No Preço.
+      </p>
+
+      <form id="customerForm">
+
+        <label for="customerName">Seu nome</label>
+
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Digite seu nome"
+          autocomplete="name"
+          required
         >
 
-            <div class="admin-top">
+        <label for="customerPhone">Telefone</label>
 
-                <div>
-                    <h2 id="adminHeading">
-                        Painel do proprietário
-                    </h2>
+        <input
+          type="tel"
+          id="customerPhone"
+          placeholder="(88) 99999-9999"
+          autocomplete="tel"
+        >
 
-                    <small class="muted">
-                        Gerencie produtos e pedidos
-                    </small>
-                </div>
+        <label for="customerAddress">Endereço</label>
 
-                <button
-                    class="close"
-                    type="button"
-                    onclick="closeAdmin()"
-                    aria-label="Fechar painel"
-                >
-                    ×
-                </button>
+        <textarea
+          id="customerAddress"
+          placeholder="Rua, número, bairro e cidade"
+          autocomplete="street-address"
+          required
+        ></textarea>
 
-            </div>
+        <button type="submit" class="checkout-btn">
+          Enviar pedido pelo WhatsApp
+        </button>
 
-            <div id="adminArea"></div>
-
-        </div>
+      </form>
 
     </div>
 
-    <!-- NOTIFICAÇÃO -->
-    <div
-        id="toast"
-        class="toast hidden"
-        role="status"
-        aria-live="polite"
-    ></div>
+  </div>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>
